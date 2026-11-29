@@ -54,3 +54,13 @@ Free, non-commercial parody: no sales, ads or donations, no data collected. Full
 - The files are trimmed (leading silence and fade-outs removed) and loop at sample-matched points set in `MUSIC.TRACKS` in `src/config.js`.
 - The main-menu tune is synthesised live in `src/music.js` (no audio file).
 - Music is low-passed ("muffled") whenever a menu, the shop, pause or the level-up screen is showing.
+
+## Website
+
+The game's website lives in `docs/` and is served by GitHub Pages (Settings > Pages > Deploy from a branch > `/docs`).
+It's black, arcade and in the game's own palette. It has trailers, every biome, a bestiary drawn from the real sprites, the
+upgrades, the Snake boss, downloads, patch notes and a playable public build at `docs/play/`.
+
+- `docs/index.html`, `docs/style.css`, `docs/site.js`: the hand-written site
+- `node tools/site_capture.cjs`: re-captures the screenshots and sprites from the game
+- `node tools/build_site.cjs`: rebuilds the public game (without River), downloads, art and web-sized trailers
