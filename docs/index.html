@@ -7,7 +7,10 @@
 <meta name="description" content="A free, non-commercial parody arcade game. Paddle down the canal, collect vapes, level up and melt the horde in vape clouds, then head out to sea where every lighthouse hides a boss. Plays in your browser, on your phone, on PICO-8 and on retro handhelds.">
 <meta property="og:title" content="Angela Rayner's: Vape Kayak">
 <meta property="og:description" content="Paddle. Vape. Melt the horde. A free parody arcade game you play in your browser.">
-<meta property="og:image" content="media/og.png">
+<meta property="og:image" content="media/art/key-art-square-logo.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:title" content="Angela Rayner's: Vape Kayak">
+<meta name="twitter:image" content="media/art/key-art-square-logo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.png">
@@ -15,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Angela Rayner's: Vape Kayak","description":"A free, non-commercial parody arcade game: paddle, collect vapes, melt the horde, and fight lighthouse bosses at sea.","genre":["Arcade","Roguelite","Bullet heaven"],"gamePlatform":["Web browser","PICO-8","Retro handheld"],"playMode":"SinglePlayer","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"image":"media/art/key-art-square-logo.jpg"}</script>
 </head>
 <body>
 <div class="crt" aria-hidden="true"></div>
@@ -25,30 +29,82 @@
   <nav>
     <a href="#trailer">TRAILER</a><a href="#how">HOW TO PLAY</a><a href="#world">WORLD</a><a href="#bestiary">BESTIARY</a>
     <a href="#upgrades">UPGRADES</a><a href="#boss">BOSS</a><a href="#platforms">PLATFORMS</a><a href="#news">PATCH NOTES</a>
-    <a class="nav-play" href="play/">&#9654; PLAY</a>
+    <a class="nav-play" href="play/" data-play>&#9654; PLAY</a>
   </nav>
 </header>
 
 <main id="top">
-  <!-- ======================================================== HERO -->
-  <section class="hero">
-    <div class="hero-art" style="background-image:url(media/art/key-art-vape-cloud.jpg)"></div>
-    <div class="hero-inner">
-      <p class="kicker blink-slow">FREE &middot; PARODY &middot; ARCADE</p>
-      <h1 class="logo"><span class="logo-top">ANGELA RAYNER'S:</span><span class="logo-main">VAPE KAYAK</span></h1>
-      <p class="tagline">PADDLE. VAPE. <em>MELT THE HORDE.</em></p>
-      <p class="lede">A one-thumb arcade runner that turns into bullet-heaven chaos. Kayak down the canal, hoover up vapes, level up, and turn one little puff into screen-filling clouds. Then the river opens into the sea, and every lighthouse hides a boss.</p>
-      <div class="cta">
-        <a class="btn btn-big" href="play/">&#9654; PLAY FREE NOW</a>
-        <a class="btn" href="#trailer">WATCH TRAILER</a>
+  <!-- ======================================================== LANDING: the attract screen -->
+  <section class="landing" id="landing">
+    <canvas class="attract" id="attract" aria-hidden="true"></canvas>
+    <div class="landing-glow" aria-hidden="true"></div>
+
+    <!-- Angie, big, on the left: she leans with the mouse -->
+    <div class="angie" data-depth="18" aria-hidden="true">
+      <img src="media/art/key-art-holding-vape.jpg" alt="">
+    </div>
+    <!-- the vape-cloud poster, tilted, on the right -->
+    <div class="poster" data-depth="-12" aria-hidden="true">
+      <img src="media/art/key-art-vape-cloud.jpg" alt="">
+      <span class="poster-tag">NOW SHOWING</span>
+    </div>
+
+    <div class="stage">
+      <p class="kicker blink-slow">A FREE PARODY ARCADE GAME</p>
+      <h1 class="logo"><span class="logo-top">ANGELA RAYNER'S:</span><span class="logo-main">VAPE KAYAK</span><span class="logo-sub">PADDLE. VAPE. MELT THE HORDE.</span></h1>
+
+      <div class="play-zone">
+        <div class="burst" aria-hidden="true"></div>
+        <div class="orbit" aria-hidden="true">
+          <span style="--a:0deg">FREE</span><span style="--a:60deg">1 THUMB</span><span style="--a:120deg">4 WORLDS</span>
+          <span style="--a:180deg">BOSS FIGHTS</span><span style="--a:240deg">PHONE + PC</span><span style="--a:300deg">NO DOWNLOAD</span>
+        </div>
+        <button class="play-btn" id="play-btn" aria-label="Play Vape Kayak now">
+          <span class="play-tri">&#9654;</span><span class="play-word">PLAY</span><span class="play-sub">PRESS START</span>
+        </button>
       </div>
-      <p class="insert-coin blink">INSERT COIN</p>
-      <div class="hiscore" id="hiscore" aria-live="polite">
-        <div class="hs-title">YOUR BEST</div>
-        <div class="hs-body" id="hs-body">NO SCORE YET. PRESS START!</div>
+
+      <p class="insert-coin blink">INSERT COIN &middot; OR JUST TAP</p>
+      <div class="stats">
+        <div><b>10</b><span>ENEMY TYPES</span></div><div><b>4</b><span>WEAPONS</span></div><div><b>4</b><span>EVOLUTIONS</span></div><div><b>&infin;</b><span>RIVER</span></div><div><b>1</b><span>SNAKE</span></div>
+      </div>
+      <div class="landing-row">
+        <div class="hiscore" id="hiscore" aria-live="polite"><div class="hs-title">YOUR BEST</div><div class="hs-body" id="hs-body">NO SCORE YET. PRESS START!</div></div>
+        <button class="btn share" id="share-btn">SHARE &#8599;</button>
       </div>
     </div>
+
+    <!-- attract mode: real gameplay on a little CRT -->
+    <figure class="monitor" data-depth="-6">
+      <div class="monitor-screen"><video src="media/video/attract.mp4" poster="media/video/attract.jpg" autoplay muted loop playsinline></video></div>
+      <figcaption>ATTRACT MODE &middot; REAL GAMEPLAY</figcaption>
+    </figure>
+
+    <a class="scroll-hint" href="#trailer" aria-label="Scroll to more">&#9660; MORE BELOW &#9660;</a>
   </section>
+
+  <!-- the arcade cabinet the game opens in -->
+  <div class="cabinet" id="cabinet" role="dialog" aria-modal="true" aria-label="Vape Kayak" hidden>
+    <div class="cab-side left" style="background-image:url(media/art/key-art-holding-vape.jpg)"></div>
+    <div class="cab-side right" style="background-image:url(media/art/key-art-vape-cloud.jpg)"></div>
+    <div class="cab-body">
+      <div class="cab-marquee"><span>ANGELA RAYNER'S:</span> VAPE KAYAK</div>
+      <div class="cab-screen">
+        <div class="cab-power" id="cab-power"><span id="cab-count">READY</span></div>
+        <iframe id="cab-frame" title="Vape Kayak" allow="autoplay; fullscreen; gyroscope; accelerometer" allowfullscreen></iframe>
+      </div>
+      <div class="cab-controls">
+        <button class="btn ghost" id="cab-full">FULL SCREEN</button>
+        <a class="btn ghost" href="play/" target="_blank" rel="noopener">OPEN IN NEW TAB</a>
+        <button class="btn" id="cab-exit">EXIT &#10005;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- a moment of loading screen, for the drama -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-inner"><div class="boot-logo">VAPE KAYAK</div><div class="boot-bar"><i id="boot-fill"></i></div><div class="boot-txt" id="boot-txt">LOADING VAPES...</div></div>
+  </div>
 
   <!-- ======================================================== TICKER -->
   <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
@@ -250,7 +306,7 @@
         <img src="media/shots/title.png" alt="Browser version" loading="lazy">
         <h3>BROWSER &amp; PHONE</h3>
         <p>The full game. Nothing to install: it plays in any modern browser, portrait, on iPhone and Android.</p>
-        <a class="btn" href="play/">&#9654; PLAY NOW</a>
+        <a class="btn" href="play/" data-play>&#9654; PLAY NOW</a>
         <a class="btn ghost" href="downloads/vape-kayak-web.zip" download>DOWNLOAD (ONE HTML FILE)</a>
       </div>
       <div class="plat">
@@ -295,7 +351,7 @@
       <img src="media/sprites/face-0-grin.png" alt=""><img src="media/sprites/face-3-ouch.png" alt=""><img src="media/sprites/face-4-dead.png" alt="">
     </div>
     <p class="intro center">The HUD portrait reacts to everything: a drag on the vape, a puff, a grin, a hit, and worse.</p>
-    <div class="cta center"><a class="btn btn-big" href="play/">&#9654; PLAY FREE NOW</a></div>
+    <div class="cta center"><a class="btn btn-big" href="play/" data-play>&#9654; PLAY FREE NOW</a></div>
   </section>
 </main>
 
